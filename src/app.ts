@@ -2,6 +2,7 @@ import { registerSupport } from "../assignments/week-1/01-customer-support/index
 import { registerInterview } from "../assignments/week-1/02-interview-evaluator/index.js";
 import { registerCareer } from "../assignments/week-1/03-career-research/index.js";
 import { registerHelpdesk } from "../assignments/week-1/04-university-helpdesk/index.js";
+import { registerExpenses } from "../assignments/week-1/05-expense-assistant/index.js";
 import { createHttpApp } from "./http.js";
 import type { Log } from "./http.js";
 import { createModels } from "./models.js";
@@ -22,5 +23,6 @@ export function createApp({ models = createModels(), search = createSearch(), lo
   registerInterview(app, models, log);
   registerCareer(app, models, search, log);
   registerHelpdesk(app, models, log);
+  registerExpenses(app, models, log);
   return app;
 }
