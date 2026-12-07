@@ -51,6 +51,21 @@ The offline suite exercises all six real HTTP routes. It supplies scripted model
 | Expense assistant | [9 scenarios](../../tests/scenarios/05-expenses.mjs) | [Responses](evidence/offline/05-expenses.png) | [Expense trace](evidence/offline/05-expenses.jsonl) |
 | Shopping advisor | [9 scenarios](../../tests/scenarios/06-shopping.mjs) | [Responses](evidence/offline/06-shopping.png) | [Catalogue and search trace](evidence/offline/06-shopping.jsonl) |
 
+## Live evidence
+
+Gemini 3.5 Flash-Lite and Tavily passed 46 live acceptance cases across the initial run and targeted reruns. The snapshots contain HTTP requests and responses with tool execution logs for the agents.
+
+| Assignment | Live cases | Screenshot and trace |
+| --- | ---: | --- |
+| Customer support | 8 | [Responses](evidence/verified-live/01-support.png) |
+| Interview evaluator | 7 | [Responses](evidence/verified-live/02-interview.png) |
+| Career research | 6 | [Responses](evidence/verified-live/03-career.png) ? [Search trace](evidence/verified-live/03-career.jsonl) |
+| University helpdesk | 7 | [Responses](evidence/verified-live/04-helpdesk.png) ? [Policy trace](evidence/verified-live/04-helpdesk.jsonl) |
+| Expense assistant | 9 | [Responses](evidence/verified-live/05-expenses.png) ? [Expense trace](evidence/verified-live/05-expenses.jsonl) |
+| Shopping advisor | 9 | [Responses](evidence/verified-live/06-shopping.png) ? [Catalogue and search trace](evidence/verified-live/06-shopping.jsonl) |
+
+Run `npm run evidence:live` to generate fresh captures locally. Add `-- --resume` to retry failed cases and keep successful captures.
+
 ## API usage
 
-The server reuses one Gemini SDK client, one LangChain Gemini model and one Tavily client per process. `GEMINI_MIN_INTERVAL_MS` spaces model calls across all six endpoints. A 429 response starts a 60-second cooldown. The Gemini client retries one transient 503 or 504 through the same queue. Requests have bounded time and tool budgets. Search caches up to 80 normalized queries in memory for 10 minutes and uses basic search with at most two requests per agent run. Check your project quota in AI Studio and adjust the interval if needed. [Gemini quota documentation](https://ai.google.dev/gemini-api/docs/rate-limits) · [Tavily API credits](https://docs.tavily.com/documentation/api-credits)
+The server reuses one Gemini SDK client, one LangChain Gemini model and one Tavily client per process. `GEMINI_MIN_INTERVAL_MS` spaces model calls across all six endpoints. A 429 response starts a 60-second cooldown. The Gemini client retries one transient 503 or 504 through the same queue. Requests have bounded time and tool budgets. Search caches up to 80 normalized queries in memory for 10 minutes and uses basic search with at most two requests per agent run. Career research searches the past year and shopping comparisons search the past month. Check your project quota in AI Studio and adjust the interval if needed. [Gemini quota documentation](https://ai.google.dev/gemini-api/docs/rate-limits) · [Tavily API credits](https://docs.tavily.com/documentation/api-credits)

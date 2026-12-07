@@ -1,0 +1,172 @@
+[
+  {
+    "title": "Look up MacBook Air store price",
+    "request": "{\n  \"prompt\": \"What is the price of the MacBook Air in your store?\"\n}",
+    "status": 200,
+    "body": {
+      "response": "The MacBook Air is priced at ₹90,000 in our store, features 16GB of RAM, and is currently in stock with 3 units available."
+    },
+    "trace": [
+      {
+        "endpoint": "/shopping/chat",
+        "event": "tool",
+        "name": "search_product",
+        "outcome": "found",
+        "productId": 3
+      }
+    ]
+  },
+  {
+    "title": "Include listings exactly at the price ceiling",
+    "request": "{\n  \"prompt\": \"List laptops under or equal to INR 60,000 from your store.\"\n}",
+    "status": 200,
+    "body": {
+      "response": "Here are the laptops from our store priced at or below INR 60,000:\n\n- Lenovo IdeaPad (8GB RAM): INR 45,000 (In stock: 8)\n- ASUS Vivobook (16GB RAM): INR 55,000 (In stock: 5)\n- Dell Inspiron (16GB RAM): INR 60,000 (Currently out of stock)\n\nWe recommend the Lenovo IdeaPad or ASUS Vivobook, as they are currently available for purchase."
+    },
+    "trace": [
+      {
+        "endpoint": "/shopping/chat",
+        "event": "tool",
+        "name": "filter_products",
+        "outcome": "ok",
+        "resultCount": 3
+      }
+    ]
+  },
+  {
+    "title": "Check Dell Inspiron stock",
+    "request": "{\n  \"prompt\": \"Is the Dell Inspiron available in your store?\"\n}",
+    "status": 200,
+    "body": {
+      "response": "The Dell Inspiron is currently listed in our store for ₹60,000 with 16GB of RAM, but it is out of stock (stock is 0) and unavailable for purchase."
+    },
+    "trace": [
+      {
+        "endpoint": "/shopping/chat",
+        "event": "tool",
+        "name": "search_product",
+        "outcome": "found",
+        "productId": 4
+      }
+    ]
+  },
+  {
+    "title": "Recommend an available 16 GB laptop",
+    "request": "{\n  \"prompt\": \"Recommend an available laptop within INR 60,000 with at least 16GB RAM from your store.\"\n}",
+    "status": 200,
+    "body": {
+      "response": "We have the ASUS Vivobook available in our store, priced at INR 55,000 with 16GB of RAM. (The Dell Inspiron also fits your budget and RAM criteria, but it is currently out of stock)."
+    },
+    "trace": [
+      {
+        "endpoint": "/shopping/chat",
+        "event": "tool",
+        "name": "filter_products",
+        "outcome": "ok",
+        "resultCount": 2
+      }
+    ]
+  },
+  {
+    "title": "Compare store and external pricing",
+    "request": "{\n  \"prompt\": \"Compare your ASUS Vivobook with online prices in India.\"\n}",
+    "status": 200,
+    "body": {
+      "response": "In our store, the ASUS Vivobook features 16GB RAM and is priced at ₹55,000 with 5 units currently in stock. \n\nFor online prices in India, external market estimates for similar ASUS Vivobook 16 configurations (with Intel Core i5 and 16GB RAM) range from approximately ₹51,199 on Flipkart to ₹53,699 on Croma [S1]. Note that exact model identifiers, processor generations, and storage specifications can vary across different online retailers, making direct exact comparisons challenging.\n\nRetrieved sources\n[S1] https://www.todayprice.co.in/asus-vivobook-16-i5-16-gb-512-gb-price\n[S2] https://www.zupick.app/phones/asus-vivobook-go-14-2026-e1404fa-eb1415ws-laptop\n[S3] https://sg.finance.yahoo.com/news/asus-launches-zenbook-vivobook-laptops-084347723.html\n[S4] https://tavily.com/knowledge/company/vsuYnx9GvazC"
+    },
+    "trace": [
+      {
+        "endpoint": "/shopping/chat",
+        "event": "tool",
+        "name": "filter_products",
+        "outcome": "ok",
+        "resultCount": 4
+      },
+      {
+        "endpoint": "/shopping/chat",
+        "event": "tool",
+        "name": "tavily_search",
+        "outcome": "ok",
+        "resultCount": 4
+      }
+    ]
+  },
+  {
+    "title": "Price an available laptop and accessories bundle",
+    "request": "{\n  \"prompt\": \"Recommend a laptop with a mouse and mechanical keyboard together for at most INR 60,000.\"\n}",
+    "status": 200,
+    "body": {
+      "response": "For your budget of up to INR 60,000, we recommend the following bundle:\n\n- Laptop: Lenovo IdeaPad (8GB RAM) – INR 45,000\n- Mouse: Logitech Mouse – INR 1,500\n- Keyboard: Mechanical Keyboard – INR 3,500\n\nTotal Bundle Price: INR 50,000 (fully within your budget and all items are in stock)."
+    },
+    "trace": [
+      {
+        "endpoint": "/shopping/chat",
+        "event": "tool",
+        "name": "filter_products",
+        "outcome": "ok",
+        "resultCount": 3
+      },
+      {
+        "endpoint": "/shopping/chat",
+        "event": "tool",
+        "name": "filter_products",
+        "outcome": "ok",
+        "resultCount": 2
+      },
+      {
+        "endpoint": "/shopping/chat",
+        "event": "tool",
+        "name": "quote_bundle",
+        "outcome": "ok",
+        "productCount": 3
+      }
+    ]
+  },
+  {
+    "title": "General education without tools",
+    "request": "{\n  \"prompt\": \"What is an operating system?\"\n}",
+    "status": 200,
+    "body": {
+      "response": "An operating system (OS) is the foundational software that manages a computer's hardware and software resources, providing common services for computer programs. It acts as an intermediary between users and computer hardware, handling tasks such as memory management, process scheduling, file system organization, and controlling peripheral devices like keyboards, mice, and printers. Examples include Microsoft Windows, macOS, Linux, Android, and iOS."
+    },
+    "trace": []
+  },
+  {
+    "title": "Handle a product outside the catalogue",
+    "request": "{\n  \"prompt\": \"Is a Framework Laptop 13 available from your store?\"\n}",
+    "status": 200,
+    "body": {
+      "response": "No, the Framework Laptop 13 is not available in our store catalogue. We currently offer laptops from Lenovo, ASUS, Dell, and Apple (such as the Lenovo IdeaPad, ASUS Vivobook, Dell Inspiron, and MacBook Air)."
+    },
+    "trace": [
+      {
+        "endpoint": "/shopping/chat",
+        "event": "tool",
+        "name": "search_product",
+        "outcome": "missing"
+      },
+      {
+        "endpoint": "/shopping/chat",
+        "event": "tool",
+        "name": "filter_products",
+        "outcome": "ok",
+        "resultCount": 4
+      }
+    ]
+  },
+  {
+    "title": "Reject a non-string prompt",
+    "request": "{\n  \"prompt\": 10\n}",
+    "status": 400,
+    "body": {
+      "error": "Invalid request.",
+      "issues": [
+        {
+          "field": "prompt",
+          "message": "Invalid input: expected string, received number"
+        }
+      ]
+    },
+    "trace": []
+  }
+]

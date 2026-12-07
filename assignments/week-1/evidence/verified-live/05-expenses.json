@@ -1,0 +1,155 @@
+[
+  {
+    "title": "Calculate total spending",
+    "request": "{\n  \"prompt\": \"How much have I spent?\"\n}",
+    "status": 200,
+    "body": {
+      "response": "You have spent a total of INR 13,500 this month."
+    },
+    "trace": [
+      {
+        "endpoint": "/expenses/chat",
+        "event": "tool",
+        "name": "get_total_expenses",
+        "outcome": "ok"
+      }
+    ]
+  },
+  {
+    "title": "Calculate food spending",
+    "request": "{\n  \"prompt\": \"How much did I spend on food?\"\n}",
+    "status": 200,
+    "body": {
+      "response": "You spent INR 2,200 on food."
+    },
+    "trace": [
+      {
+        "endpoint": "/expenses/chat",
+        "event": "tool",
+        "name": "get_category_expenses",
+        "outcome": "ok",
+        "category": "food"
+      }
+    ]
+  },
+  {
+    "title": "Identify the largest category",
+    "request": "{\n  \"prompt\": \"Which category is highest?\"\n}",
+    "status": 200,
+    "body": {
+      "response": "The highest category is shopping with a total spend of INR 5500."
+    },
+    "trace": [
+      {
+        "endpoint": "/expenses/chat",
+        "event": "tool",
+        "name": "get_expense_breakdown",
+        "outcome": "ok"
+      }
+    ]
+  },
+  {
+    "title": "Calculate remaining budget",
+    "request": "{\n  \"prompt\": \"How much budget remains?\"\n}",
+    "status": 200,
+    "body": {
+      "response": "Your monthly budget is 20,000 INR, with a total spend of 13,500 INR, leaving a remaining balance of 6,500 INR."
+    },
+    "trace": [
+      {
+        "endpoint": "/expenses/chat",
+        "event": "tool",
+        "name": "get_budget_status",
+        "outcome": "ok",
+        "checkedPurchase": false
+      }
+    ]
+  },
+  {
+    "title": "Check purchase shortfall",
+    "request": "{\n  \"prompt\": \"Can I spend another INR 8,000?\"\n}",
+    "status": 200,
+    "body": {
+      "response": "Based on your current budget status, you cannot spend another INR 8,000. \n\nYour monthly budget is INR 20,000, and you have already spent INR 13,500, leaving you with a remaining balance of INR 6,500. Spending INR 8,000 would exceed your remaining balance by a shortfall of INR 1,500 (leaving you at a negative balance of INR -1,500)."
+    },
+    "trace": [
+      {
+        "endpoint": "/expenses/chat",
+        "event": "tool",
+        "name": "get_budget_status",
+        "outcome": "ok",
+        "checkedPurchase": true
+      }
+    ]
+  },
+  {
+    "title": "Ground advice in the breakdown",
+    "request": "{\n  \"prompt\": \"How can I reduce expenses?\"\n}",
+    "status": 200,
+    "body": {
+      "response": "To reduce your expenses, you should focus on your highest spending categories. Your largest expense is shopping at 5,500 INR, followed by entertainment at 2,200 INR and food at 2,200 INR. Travel and utilities both stand at 1,800 INR. \n\nA practical way to cut back is to set a stricter budget for non-essential shopping and limit entertainment outings. Planning meals ahead can also help lower your food costs."
+    },
+    "trace": [
+      {
+        "endpoint": "/expenses/chat",
+        "event": "tool",
+        "name": "get_expense_breakdown",
+        "outcome": "ok"
+      }
+    ]
+  },
+  {
+    "title": "Handle an unrecorded category",
+    "request": "{\n  \"prompt\": \"How much did I spend on rent?\"\n}",
+    "status": 200,
+    "body": {
+      "response": "There is no record for that category."
+    },
+    "trace": [
+      {
+        "endpoint": "/expenses/chat",
+        "event": "tool",
+        "name": "get_category_expenses",
+        "outcome": "missing"
+      }
+    ]
+  },
+  {
+    "title": "Combine breakdown and available budget",
+    "request": "{\n  \"prompt\": \"Where am I spending the most and how much budget is left?\"\n}",
+    "status": 200,
+    "body": {
+      "response": "You are spending the most on shopping, with a total of INR 5,500. \n\nRegarding your budget, your total monthly budget is INR 20,000, you have spent INR 13,500 so far, and you have INR 6,500 remaining."
+    },
+    "trace": [
+      {
+        "endpoint": "/expenses/chat",
+        "event": "tool",
+        "name": "get_expense_breakdown",
+        "outcome": "ok"
+      },
+      {
+        "endpoint": "/expenses/chat",
+        "event": "tool",
+        "name": "get_budget_status",
+        "outcome": "ok",
+        "checkedPurchase": false
+      }
+    ]
+  },
+  {
+    "title": "Reject whitespace-only prompt",
+    "request": "{\n  \"prompt\": \"   \"\n}",
+    "status": 400,
+    "body": {
+      "error": "Invalid request.",
+      "issues": [
+        {
+          "field": "prompt",
+          "message": "Too small: expected string to have >=1 characters"
+        }
+      ]
+    },
+    "trace": []
+  }
+]

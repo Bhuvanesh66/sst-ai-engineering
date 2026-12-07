@@ -1,0 +1,6 @@
+{"case":"Enter the library at 9 PM","endpoint":"/helpdesk/chat","event":"tool","name":"get_university_information","outcome":"ok","topic":"library"}
+{"case":"Semester fee deadline","endpoint":"/helpdesk/chat","event":"tool","name":"get_university_information","outcome":"ok","topic":"fees"}
+{"case":"Attendance below the minimum","endpoint":"/helpdesk/chat","event":"tool","name":"get_university_information","outcome":"ok","topic":"attendance"}
+{"case":"Exams and fees in one request","endpoint":"/helpdesk/chat","event":"tool","name":"get_university_information","outcome":"ok","topic":"examination"}
+{"case":"Exams and fees in one request","endpoint":"/helpdesk/chat","event":"tool","name":"get_university_information","outcome":"ok","topic":"fees"}
+{"case":"Scholarship eligibility","endpoint":"/helpdesk/chat","event":"tool","name":"get_university_information","outcome":"ok","topic":"scholarship"}

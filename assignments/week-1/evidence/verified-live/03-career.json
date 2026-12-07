@@ -1,0 +1,102 @@
+[
+  {
+    "title": "Frontend skills and roadmap",
+    "request": "{\n  \"targetRole\": \"Frontend Developer\",\n  \"currentSkills\": [\n    \"React\"\n  ],\n  \"experienceLevel\": \"Fresher\",\n  \"location\": \"India\"\n}",
+    "status": 200,
+    "body": {
+      "response": "### Market requirements\nIndian entry-level and fresher frontend vacancies typically look for HTML, CSS, JavaScript ES6+, React.js, REST API integration, and Git/version control [S2, S3]. In addition, many junior roles list TypeScript, Next.js, and state management libraries (such as Redux or Zustand) as strong differentiators or secondary requirements [S1, S3, S4]. \n\n### Existing strengths\n* Familiarity with React, providing a foundational baseline for component-based UI development [S3].\n\n### Skill gaps and priorities\n* **Gaps:** Modern JavaScript asynchronous handling (Promises/async-await), REST API integration, state management (Context API or Redux/Zustand), Tailwind CSS or modern layout techniques, and version control (Git).\n* **Priorities:** Rapidly brush up core JavaScript, master functional React patterns with API fetching, and learn Git workflows to package work into a deployable project [S2].\n\n### Learning roadmap\n* **Week 1: Advanced JavaScript & DOM Operations**\n  * *Target:* Master ES6+ syntax (arrow functions, destructuring, array methods like map/filter/reduce), asynchronous JavaScript (fetch, async/await), and event handling.\n  * *Deliverable:* A pure JavaScript utility script or mini-app that fetches data from a public API and renders it dynamically.\n* **Week 2: Modern React Fundamentals & Hooks**\n  * *Target:* Deepen understanding of React functional components, `useState`, `useEffect`, custom hooks, and component lifecycles.\n  * *Deliverable:* A multi-view React dashboard component using local state and effect hooks to manage user inputs and data rendering.\n* **Week 3: API Integration & State Management**\n  * *Target:* Connect React to external REST APIs, handle loading/error states gracefully, and manage application state using Context API or lightweight alternatives.\n  * *Deliverable:* A React weather or e-commerce product catalog app that fetches live API data, implements search filters, and persists state.\n* **Week 4: Styling, Git, and Deployment**\n  * *Target:* Learn responsive design principles using Tailwind CSS or CSS Modules, set up Git repositories, and deploy applications to platforms like Vercel or Netlify.\n  * *Deliverable:* A fully responsive, polished portfolio web app built in React, styled cleanly, version-controlled with Git, and deployed live.\n\n### Project recommendations\n* **Project 1: API-Driven Dashboard / Explorer** — Build a React web application that fetches data from a public API (e.g., GitHub users or Crypto prices), incorporates search/filter capabilities, handles error boundaries, and features a responsive layout using Tailwind CSS.\n* **Project 2: Deployable Portfolio Hub** — Create a clean single-page React portfolio showcasing your built applications, complete with live links, source code repositories, and responsive mobile-first styling.\n\nRetrieved sources\n[S1] https://devhives.in/blog/study-tips/skills-required-front-end-developer-fresher-india-10-week\n[S2] https://cloudsoftsol.com/blog/capestart-junior-frontend-developer-react-fresher-nagercoil-2026\n[S3] https://mailermen.com/jobs/frontend-react-developer-fresher-remote-india-504\n[S4] https://mailermen.com/jobs/frontend-react-developer-fresher-onsite-india-487"
+    },
+    "trace": [
+      {
+        "endpoint": "/career/analyze",
+        "event": "tool",
+        "name": "tavily_search",
+        "outcome": "ok",
+        "resultCount": 4
+      }
+    ]
+  },
+  {
+    "title": "Backend skills and roadmap",
+    "request": "{\n  \"targetRole\": \"Backend Developer\",\n  \"currentSkills\": [\n    \"Node.js\"\n  ],\n  \"experienceLevel\": \"Fresher\",\n  \"location\": \"India\"\n}",
+    "status": 200,
+    "body": {
+      "response": "### Market requirements\n- Proficiency in JavaScript (ES6+) and Node.js fundamentals [S1, S3].\n- Web frameworks such as Express.js or NestJS to structure server logic [S1].\n- Database management, spanning NoSQL (MongoDB) and relational databases (SQL/PostgreSQL) [S1, S4].\n- RESTful API design, authentication, error handling, and validation [S1, S4].\n- Version control tools like Git and GitHub for collaborative workflows [S1].\n\n### Existing strengths\n- Foundational familiarity with Node.js runtime environment [S1].\n- Alignment with the entry-level JavaScript/Node.js stack popular across Indian startups and remote tech companies [S1, S3].\n\n### Skill gaps and priorities\n- **Priority 1:** Express.js framework routing, middleware design, and HTTP request validation.\n- **Priority 2:** Database integration (connecting Node.js to MongoDB using Mongoose or a basic SQL driver).\n- **Priority 3:** API security and authentication basics (JWT, environment variables).\n- **Priority 4:** Git workflows (branching, commits, pull requests) for project hosting.\n\n### Learning roadmap\n1. **Week 1: Express.js & Routing Fundamentals** — Master building basic HTTP servers, handling JSON payloads, structuring routes, and writing custom middleware. *Deliverable:* A raw Node.js/Express server with CRUD endpoints for a resource (e.g., product catalog).\n2. **Week 2: Database Integration (MongoDB & Mongoose)** — Learn schema design, connecting Node.js to a database, and executing basic Create, Read, Update, and Delete queries. *Deliverable:* Express routes refactored to persist data permanently in a MongoDB instance.\n3. **Week 3: Authentication & Error Handling** — Implement secure password hashing, JSON Web Tokens (JWT) for route protection, and structured global error handling. *Deliverable:* User registration and login endpoints that issue and verify JWT tokens.\n4. **Week 4: Deployment & Git Workflow** — Package the application, manage environment variables securely, track changes via Git/GitHub, and deploy to a free hosting tier (e.g., Render or Vercel). *Deliverable:* A fully functional, deployed REST API repository on GitHub with a documented Postman collection.\n\n### Project recommendations\n- **Task-Management REST API:** Build a backend application featuring user authentication, protected task CRUD endpoints, input validation, and MongoDB persistence. \n- **Inventory Management Micro-Service:** Create a small-scale backend service that handles stock tracking, queries data efficiently, and exposes documented JSON endpoints.\n\nRetrieved sources\n[S1] https://www.linkedin.com/posts/mohit9pages_nodejs-developer-intern-internship-3-months-activity-7532313981894713344-kwWV\n[S2] https://insideedge.club/roadmaps/backend-developer\n[S3] https://www.instagram.com/reel/DgSAznaTB65\n[S4] https://www.cohesyve.com/skills-required/backend-developer"
+    },
+    "trace": [
+      {
+        "endpoint": "/career/analyze",
+        "event": "tool",
+        "name": "tavily_search",
+        "outcome": "ok",
+        "resultCount": 4
+      }
+    ]
+  },
+  {
+    "title": "AI engineering beginner",
+    "request": "{\n  \"targetRole\": \"AI Engineer\",\n  \"currentSkills\": [],\n  \"experienceLevel\": \"Fresher\",\n  \"location\": \"India\"\n}",
+    "status": 200,
+    "body": {
+      "response": "### Market requirements\n- Proficiency in Python programming and basic software engineering practices [S2, S3].\n- Core knowledge of data handling, manipulation, and fundamental APIs [S3, S4].\n- Familiarity with modern applied AI stacks, including Large Language Model (LLM) integration, prompt engineering, and Retrieval-Augmented Generation (RAG) [S4].\n- Portfolio evidence featuring end-to-end applied AI or baseline software projects [S2, S3].\n\n### Existing strengths\n- None explicitly stated (Fresher level entry point).\n\n### Skill gaps and priorities\n- **Priority 1:** Python programming fundamentals and data structure handling [S3].\n- **Priority 2:** API integration, basic backend handling, and calling external AI/LLM models [S4].\n- **Priority 3:** Foundational RAG concepts and working with vector stores [S4].\n- **Priority 4:** Portfolio documentation and project deployment [S2, S3].\n\n### Learning roadmap\n1. **Week 1:** Master core Python syntax, data structures (lists, dictionaries, functions), and basic file handling/data manipulation. Deliverable: A command-line utility script that processes local CSV/JSON data.\n2. **Week 2:** Learn basic HTTP concepts and how to build and consume REST APIs using Python (FastAPI or Flask) [S4]. Deliverable: A simple local API endpoint that accepts user queries.\n3. **Week 3:** Understand LLM API integrations, prompt structuring, and basic Retrieval-Augmented Generation (RAG) concepts using a vector database [S4]. Deliverable: A script connecting an LLM API to local text data for context-aware responses.\n4. **Week 4:** Package the application, write clean documentation, and host the code publicly to demonstrate basic capability [S2]. Deliverable: A fully documented GitHub repository featuring your working AI-backed API script.\n\n### Project recommendations\n- **Project 1:** A Python-based FAQ chatbot that reads a local document and answers user queries via an LLM API.\n- **Project 2:** A lightweight FastAPI microservice that wraps a text-summarization prompt and returns structured JSON output.\n\nRetrieved sources\n[S1] https://in.indeed.com/career-advice/finding-a-job/how-to-become-an-artificial-intelligence-engineers\n[S2] https://www.skilliteducation.com/blog/skills-required-to-become-an-ai-engineer\n[S3] https://www.youtube.com/watch?v=ZrrADMN4Ur4\n[S4] https://www.scaler.com/topics/what-is-applied-ai-engineer-role-skills-career-path"
+    },
+    "trace": [
+      {
+        "endpoint": "/career/analyze",
+        "event": "tool",
+        "name": "tavily_search",
+        "outcome": "ok",
+        "resultCount": 4
+      }
+    ]
+  },
+  {
+    "title": "Location-specific research",
+    "request": "{\n  \"targetRole\": \"Backend Engineer\",\n  \"currentSkills\": [\n    \"Python\"\n  ],\n  \"experienceLevel\": \"Fresher\",\n  \"location\": \"Singapore\"\n}",
+    "status": 200,
+    "body": {
+      "response": "### Market requirements\n- Proficiency in Python alongside a backend web framework such as FastAPI, Django, or Flask [S1, S4].\n- Database management experience using relational databases like PostgreSQL or MySQL [S1].\n- Knowledge of building and designing RESTful APIs, microservices, and handling request authentication [S1, S4].\n- Familiarity with containerization, deployment tools, and cloud services (such as Docker and AWS) [S1, S2].\n- Strong computer science fundamentals including data structures, algorithms, and system design basics [S1, S3].\n\n### Existing strengths\n- Foundational programming ability in Python, serving as a direct match for entry-level Python backend stacks [S1, S3].\n\n### Skill gaps and priorities\n- **Gap 1:** Lack of experience with a Python web framework (FastAPI or Django).\n- **Gap 2:** Absence of database integration skills (PostgreSQL, ORM usage).\n- **Gap 3:** Limited knowledge of RESTful API design principles and authentication.\n- **Gap 4:** No hands-on exposure to containerization (Docker) or basic cloud/deployment workflows.\n\n### Learning roadmap\n1. **Week 1: Python Web Frameworks & REST APIs** – Learn FastAPI fundamentals, routing, request validation via Pydantic, and building a basic CRUD REST API. *Deliverable:* A functional FastAPI application with endpoints for creating and reading resources.\n2. **Week 2: Database Integration & ORM** – Connect the FastAPI app to a PostgreSQL database using an ORM (like SQLAlchemy or SQLModel) to handle persistent data. *Deliverable:* Database-backed API endpoints replacing in-memory storage.\n3. **Week 3: Authentication & Error Handling** – Implement JWT-based user authentication, password hashing, and structured error handling. *Deliverable:* Secure endpoints requiring token-based login and registration.\n4. **Week 4: Containerization & Deployment Readiness** – Containerize the FastAPI and PostgreSQL application using Docker Compose and write basic automated tests using Pytest. *Deliverable:* A fully dockerized backend application that spins up locally with a single command.\n\n### Project recommendations\n- **Project 1: Task Management REST API** – Build a multi-user task tracker in Python using FastAPI and PostgreSQL where users can sign up, log in with JWT, and manage private tasks.\n- **Project 2: Dockerized E-Commerce Micro-Catalog** – Create a Python backend service representing a product catalog, containerize it alongside a PostgreSQL database using Docker Compose, and verify functionality using Pytest.\n\nRetrieved sources\n[S1] https://www.jobleads.com/sg/job/backend-engineer-python-aws-govt-project--singapore--e186e2a805c71862c116e9957a052c1b5\n[S2] https://www.jobleads.com/sg/job/backend-engineer-ai-inference-real-time-systems--singapore--e2dbbabc1ce80e21ec7ce85050128a85e\n[S3] https://www.foundit.sg/job/backend-engineer-shopee-tech-services-2027-graduate-shopee-singapore-60726905\n[S4] https://www.jobleads.com/sg/job/software-engineer-python-ai-powered-solutions--singapore--ee2a7e80ff5195f67298a9d8bb42392cd"
+    },
+    "trace": [
+      {
+        "endpoint": "/career/analyze",
+        "event": "tool",
+        "name": "tavily_search",
+        "outcome": "ok",
+        "resultCount": 4
+      }
+    ]
+  },
+  {
+    "title": "Adjust roadmap to two weeks",
+    "request": "{\n  \"targetRole\": \"Frontend Developer\",\n  \"currentSkills\": [\n    \"HTML\"\n  ],\n  \"experienceLevel\": \"Fresher\",\n  \"location\": \"India\",\n  \"weeksAvailable\": 2\n}",
+    "status": 200,
+    "body": {
+      "response": "### Market requirements\n* Core foundational competency in semantic HTML, modern CSS (Flexbox, Grid), and JavaScript (ES6+) [S3, S4].\n* Proficiency in a component-based JavaScript framework—most notably React [S1, S2].\n* Familiarity with code quality tools (ESLint, Prettier) and version control (Git/GitHub) [S1, S2].\n* Ability to demonstrate technical execution through structured project portfolios and a clean GitHub repository [S2].\n\n### Existing strengths\n* Basic literacy in HTML, providing a structural foundation for web development.\n\n### Skill gaps and priorities\n* **High Priority:** Modern CSS layout techniques (Flexbox and Grid) and CSS styling fundamentals.\n* **High Priority:** Core JavaScript (ES6+ syntax, DOM manipulation, asynchronous programming).\n* **High Priority:** Framework basics (Introduction to React components and JSX) [S1].\n* **Medium Priority:** Version control essentials (Git and GitHub workflows).\n\n### Learning roadmap\n* **Week 1:** \n  * *Days 1–3:* Master CSS3 layout systems (Flexbox and Grid) and responsive design principles.\n  * *Days 4–7:* Learn JavaScript fundamentals (variables, functions, arrays, objects, and DOM manipulation).\n  * *Deliverable:* A responsive static portfolio layout styled using modern CSS and interactive UI elements driven by basic JavaScript DOM queries.\n* **Week 2:** \n  * *Days 8–10:* Study ES6+ features (arrow functions, map/filter/reduce) and basic Git/GitHub workflows.\n  * *Days 11–14:* Introduction to React (functional components, props, and useState hook) [S1].\n  * *Deliverable:* A simple single-page React application (such as a Todo or Weather app) hosted live with a clean GitHub repository [S2].\n\n### Project recommendations\n* **Interactive Landing Page:** A multi-section business or portfolio site featuring responsive CSS Grid/Flexbox layouts and mobile navigation toggled via JavaScript.\n* **React Task Manager:** A basic React application utilizing component state (`useState`) to add, filter, and delete tasks dynamically, stored in a public GitHub repository with a descriptive README.md file [S1, S2].\n\nRetrieved sources\n[S1] https://www.scaler.com/blog/front-end-developer-skills\n[S2] https://www.careerguideline.co.in/article-software-developer-job-for-freshers.html\n[S3] https://asbacademy.com/blogs/front-end-developer-salary-india-2026\n[S4] https://www.coursera.org/articles/front-end-developer-skills"
+    },
+    "trace": [
+      {
+        "endpoint": "/career/analyze",
+        "event": "tool",
+        "name": "tavily_search",
+        "outcome": "ok",
+        "resultCount": 4
+      }
+    ]
+  },
+  {
+    "title": "Reject missing role",
+    "request": "{\n  \"currentSkills\": [],\n  \"experienceLevel\": \"Fresher\",\n  \"location\": \"India\"\n}",
+    "status": 400,
+    "body": {
+      "error": "Invalid request.",
+      "issues": [
+        {
+          "field": "targetRole",
+          "message": "Invalid input: expected string, received undefined"
+        }
+      ]
+    },
+    "trace": []
+  }
+]

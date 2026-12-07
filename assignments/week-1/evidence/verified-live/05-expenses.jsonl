@@ -1,0 +1,9 @@
+{"case":"Calculate total spending","endpoint":"/expenses/chat","event":"tool","name":"get_total_expenses","outcome":"ok"}
+{"case":"Calculate food spending","endpoint":"/expenses/chat","event":"tool","name":"get_category_expenses","outcome":"ok","category":"food"}
+{"case":"Identify the largest category","endpoint":"/expenses/chat","event":"tool","name":"get_expense_breakdown","outcome":"ok"}
+{"case":"Calculate remaining budget","endpoint":"/expenses/chat","event":"tool","name":"get_budget_status","outcome":"ok","checkedPurchase":false}
+{"case":"Check purchase shortfall","endpoint":"/expenses/chat","event":"tool","name":"get_budget_status","outcome":"ok","checkedPurchase":true}
+{"case":"Ground advice in the breakdown","endpoint":"/expenses/chat","event":"tool","name":"get_expense_breakdown","outcome":"ok"}
+{"case":"Handle an unrecorded category","endpoint":"/expenses/chat","event":"tool","name":"get_category_expenses","outcome":"missing"}
+{"case":"Combine breakdown and available budget","endpoint":"/expenses/chat","event":"tool","name":"get_expense_breakdown","outcome":"ok"}
+{"case":"Combine breakdown and available budget","endpoint":"/expenses/chat","event":"tool","name":"get_budget_status","outcome":"ok","checkedPurchase":false}

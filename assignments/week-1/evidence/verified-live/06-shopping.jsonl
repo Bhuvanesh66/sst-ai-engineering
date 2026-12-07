@@ -1,0 +1,11 @@
+{"case":"Look up MacBook Air store price","endpoint":"/shopping/chat","event":"tool","name":"search_product","outcome":"found","productId":3}
+{"case":"Include listings exactly at the price ceiling","endpoint":"/shopping/chat","event":"tool","name":"filter_products","outcome":"ok","resultCount":3}
+{"case":"Check Dell Inspiron stock","endpoint":"/shopping/chat","event":"tool","name":"search_product","outcome":"found","productId":4}
+{"case":"Recommend an available 16 GB laptop","endpoint":"/shopping/chat","event":"tool","name":"filter_products","outcome":"ok","resultCount":2}
+{"case":"Compare store and external pricing","endpoint":"/shopping/chat","event":"tool","name":"filter_products","outcome":"ok","resultCount":4}
+{"case":"Compare store and external pricing","endpoint":"/shopping/chat","event":"tool","name":"tavily_search","outcome":"ok","resultCount":4}
+{"case":"Price an available laptop and accessories bundle","endpoint":"/shopping/chat","event":"tool","name":"filter_products","outcome":"ok","resultCount":3}
+{"case":"Price an available laptop and accessories bundle","endpoint":"/shopping/chat","event":"tool","name":"filter_products","outcome":"ok","resultCount":2}
+{"case":"Price an available laptop and accessories bundle","endpoint":"/shopping/chat","event":"tool","name":"quote_bundle","outcome":"ok","productCount":3}
+{"case":"Handle a product outside the catalogue","endpoint":"/shopping/chat","event":"tool","name":"search_product","outcome":"missing"}
+{"case":"Handle a product outside the catalogue","endpoint":"/shopping/chat","event":"tool","name":"filter_products","outcome":"ok","resultCount":4}
