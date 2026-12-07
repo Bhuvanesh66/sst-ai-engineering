@@ -1,7 +1,31 @@
 import assert from "node:assert/strict";
+import { BaseChatModel } from "@langchain/core/language_models/chat_models";
+import { AIMessage, HumanMessage, SystemMessage } from "@langchain/core/messages";
 import { once } from "node:events";
 import { readdir } from "node:fs/promises";
 import { createApp } from "../dist/src/app.js";
+
+class FixtureChat extends BaseChatModel {
+  constructor(scenario, onCall) {
+    super({});
+    this.scenario = scenario;
+    this.onCall = onCall;
+  }
+
+  _llmType() {
+    return "fixture";
+  }
+
+  async _generate(messages) {
+    this.onCall();
+    const system = messages.find(SystemMessage.isInstance)?.text;
+    const human = messages.find(HumanMessage.isInstance)?.text;
+    this.scenario.verifyPrompt?.(system, JSON.parse(human));
+    if (this.scenario.failModel) throw new Error("Simulated provider outage");
+    const text = this.scenario.answer;
+    return { generations: [{ text, message: new AIMessage(text) }] };
+  }
+}
 
 export async function loadGroups() {
   const directory = new URL("./scenarios/", import.meta.url);
@@ -33,6 +57,7 @@ export async function runCase(group, scenario, live) {
           return scenario.answer;
         },
       },
+      chat: new FixtureChat(scenario, () => { modelCalls += 1; }),
       modelCall: (call) => call(),
     },
     log: (entry) => logs.push(entry),
@@ -56,6 +81,10 @@ export async function runCase(group, scenario, live) {
       assert.equal(typeof body.response, "string");
       assert.ok(body.response.trim());
       for (const match of scenario.match ?? []) assert.match(body.response, match);
+      if (scenario.checkScore) {
+        const score = body.response.match(/Score:\s*(\d+)\s*\//i)?.[1];
+        assert.ok(score && scenario.checkScore(Number(score)), "Expected score band");
+      }
       for (const reject of scenario.reject ?? []) assert.doesNotMatch(body.response, reject);
     } else {
       assert.equal(typeof body.error, "string");
@@ -67,3 +96,4 @@ export async function runCase(group, scenario, live) {
     if (!live) await app.close();
   }
 }
+
