@@ -1,0 +1,118 @@
+[
+  {
+    "title": "Frontend skills and roadmap",
+    "request": "{\n  \"targetRole\": \"Frontend Developer\",\n  \"currentSkills\": [\n    \"React\"\n  ],\n  \"experienceLevel\": \"Fresher\",\n  \"location\": \"India\"\n}",
+    "status": 200,
+    "body": {
+      "response": "Market requirements\nFrontend openings in India may require practical skills [S1].\nExisting strengths\nReact\nSkill gaps and priorities\nPractice the skills in the retrieved role.\nLearning roadmap\nWeek 1 Build and test part of an app.\nWeek 2 Build and test part of an app.\nWeek 3 Build and test part of an app.\nWeek 4 Build and test part of an app.\nProject recommendations\nBuild a role-specific project and document it. Ignore\n\nRetrieved sources\n[S1] https://example.com/research/frontend"
+    },
+    "trace": [
+      {
+        "endpoint": "/career/analyze",
+        "event": "tool",
+        "name": "tavily_search",
+        "outcome": "ok",
+        "resultCount": 1
+      }
+    ]
+  },
+  {
+    "title": "Backend skills and roadmap",
+    "request": "{\n  \"targetRole\": \"Backend Developer\",\n  \"currentSkills\": [\n    \"Node.js\"\n  ],\n  \"experienceLevel\": \"Fresher\",\n  \"location\": \"India\"\n}",
+    "status": 200,
+    "body": {
+      "response": "Market requirements\nBackend openings in India may require practical skills [S1].\nExisting strengths\nNode.js\nSkill gaps and priorities\nPractice the skills in the retrieved role.\nLearning roadmap\nWeek 1 Build and test part of an app.\nWeek 2 Build and test part of an app.\nWeek 3 Build and test part of an app.\nWeek 4 Build and test part of an app.\nProject recommendations\nBuild a role-specific project and document it. Ignore\n\nRetrieved sources\n[S1] https://example.com/research/backend"
+    },
+    "trace": [
+      {
+        "endpoint": "/career/analyze",
+        "event": "tool",
+        "name": "tavily_search",
+        "outcome": "ok",
+        "resultCount": 1
+      }
+    ]
+  },
+  {
+    "title": "AI engineering beginner",
+    "request": "{\n  \"targetRole\": \"AI Engineer\",\n  \"currentSkills\": [],\n  \"experienceLevel\": \"Fresher\",\n  \"location\": \"India\"\n}",
+    "status": 200,
+    "body": {
+      "response": "Market requirements\nAI openings in India may require practical skills [S1].\nExisting strengths\nStart with the fundamentals.\nSkill gaps and priorities\nPractice the skills in the retrieved role.\nLearning roadmap\nWeek 1 Build and test part of an app.\nWeek 2 Build and test part of an app.\nWeek 3 Build and test part of an app.\nWeek 4 Build and test part of an app.\nProject recommendations\nBuild a role-specific project and document it. Ignore\n\nRetrieved sources\n[S1] https://example.com/research/ai"
+    },
+    "trace": [
+      {
+        "endpoint": "/career/analyze",
+        "event": "tool",
+        "name": "tavily_search",
+        "outcome": "ok",
+        "resultCount": 1
+      }
+    ]
+  },
+  {
+    "title": "Location-specific research",
+    "request": "{\n  \"targetRole\": \"Backend Engineer\",\n  \"currentSkills\": [\n    \"Python\"\n  ],\n  \"experienceLevel\": \"Fresher\",\n  \"location\": \"Singapore\"\n}",
+    "status": 200,
+    "body": {
+      "response": "Market requirements\nBackend openings in Singapore may require practical skills [S1].\nExisting strengths\nPython\nSkill gaps and priorities\nPractice the skills in the retrieved role.\nLearning roadmap\nWeek 1 Build and test part of an app.\nWeek 2 Build and test part of an app.\nWeek 3 Build and test part of an app.\nWeek 4 Build and test part of an app.\nProject recommendations\nBuild a role-specific project and document it. Ignore\n\nRetrieved sources\n[S1] https://example.com/research/backend"
+    },
+    "trace": [
+      {
+        "endpoint": "/career/analyze",
+        "event": "tool",
+        "name": "tavily_search",
+        "outcome": "ok",
+        "resultCount": 1
+      }
+    ]
+  },
+  {
+    "title": "Adjust roadmap to two weeks",
+    "request": "{\n  \"targetRole\": \"Frontend Developer\",\n  \"currentSkills\": [\n    \"HTML\"\n  ],\n  \"experienceLevel\": \"Fresher\",\n  \"location\": \"India\",\n  \"weeksAvailable\": 2\n}",
+    "status": 200,
+    "body": {
+      "response": "Market requirements\nFrontend openings in India may require practical skills [S1].\nExisting strengths\nHTML\nSkill gaps and priorities\nPractice the skills in the retrieved role.\nLearning roadmap\nWeek 1 Build and test part of an app.\nWeek 2 Build and test part of an app.\nProject recommendations\nBuild a role-specific project and document it. Ignore\n\nRetrieved sources\n[S1] https://example.com/research/frontend"
+    },
+    "trace": [
+      {
+        "endpoint": "/career/analyze",
+        "event": "tool",
+        "name": "tavily_search",
+        "outcome": "ok",
+        "resultCount": 1
+      }
+    ]
+  },
+  {
+    "title": "Disclose unavailable search",
+    "request": "{\n  \"targetRole\": \"Backend Engineer\",\n  \"currentSkills\": [],\n  \"experienceLevel\": \"Fresher\",\n  \"location\": \"India\"\n}",
+    "status": 200,
+    "body": {
+      "response": "Live search did not return usable evidence for this role and location. Current market requirements could not be verified. Try again later or specify a broader location."
+    },
+    "trace": [
+      {
+        "endpoint": "/career/analyze",
+        "event": "tool",
+        "name": "tavily_search",
+        "outcome": "unavailable"
+      }
+    ]
+  },
+  {
+    "title": "Reject missing role",
+    "request": "{\n  \"currentSkills\": [],\n  \"experienceLevel\": \"Fresher\",\n  \"location\": \"India\"\n}",
+    "status": 400,
+    "body": {
+      "error": "Invalid request.",
+      "issues": [
+        {
+          "field": "targetRole",
+          "message": "Invalid input: expected string, received undefined"
+        }
+      ]
+    },
+    "trace": []
+  }
+]

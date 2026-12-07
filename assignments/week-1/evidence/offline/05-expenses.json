@@ -1,0 +1,155 @@
+[
+  {
+    "title": "Calculate total spending",
+    "request": "{\n  \"prompt\": \"How much have I spent?\"\n}",
+    "status": 200,
+    "body": {
+      "response": "You have spent INR 13,500."
+    },
+    "trace": [
+      {
+        "endpoint": "/expenses/chat",
+        "event": "tool",
+        "name": "get_total_expenses",
+        "outcome": "ok"
+      }
+    ]
+  },
+  {
+    "title": "Calculate food spending",
+    "request": "{\n  \"prompt\": \"How much did I spend on food?\"\n}",
+    "status": 200,
+    "body": {
+      "response": "You spent INR 2,200 on food."
+    },
+    "trace": [
+      {
+        "endpoint": "/expenses/chat",
+        "event": "tool",
+        "name": "get_category_expenses",
+        "outcome": "ok",
+        "category": "food"
+      }
+    ]
+  },
+  {
+    "title": "Identify the largest category",
+    "request": "{\n  \"prompt\": \"Which category is highest?\"\n}",
+    "status": 200,
+    "body": {
+      "response": "shopping is highest at INR 5,500."
+    },
+    "trace": [
+      {
+        "endpoint": "/expenses/chat",
+        "event": "tool",
+        "name": "get_expense_breakdown",
+        "outcome": "ok"
+      }
+    ]
+  },
+  {
+    "title": "Calculate remaining budget",
+    "request": "{\n  \"prompt\": \"How much budget remains?\"\n}",
+    "status": 200,
+    "body": {
+      "response": "You have INR 6,500 left out of INR 20,000."
+    },
+    "trace": [
+      {
+        "endpoint": "/expenses/chat",
+        "event": "tool",
+        "name": "get_budget_status",
+        "outcome": "ok",
+        "checkedPurchase": false
+      }
+    ]
+  },
+  {
+    "title": "Check purchase shortfall",
+    "request": "{\n  \"prompt\": \"Can I spend another INR 8,000?\"\n}",
+    "status": 200,
+    "body": {
+      "response": "That purchase exceeds the budget by INR 1,500."
+    },
+    "trace": [
+      {
+        "endpoint": "/expenses/chat",
+        "event": "tool",
+        "name": "get_budget_status",
+        "outcome": "ok",
+        "checkedPurchase": true
+      }
+    ]
+  },
+  {
+    "title": "Ground advice in the breakdown",
+    "request": "{\n  \"prompt\": \"How can I reduce expenses?\"\n}",
+    "status": 200,
+    "body": {
+      "response": "Start with discretionary shopping, your largest category at INR 5,500."
+    },
+    "trace": [
+      {
+        "endpoint": "/expenses/chat",
+        "event": "tool",
+        "name": "get_expense_breakdown",
+        "outcome": "ok"
+      }
+    ]
+  },
+  {
+    "title": "Handle an unrecorded category",
+    "request": "{\n  \"prompt\": \"How much did I spend on rent?\"\n}",
+    "status": 200,
+    "body": {
+      "response": "No recorded expenses in this category."
+    },
+    "trace": [
+      {
+        "endpoint": "/expenses/chat",
+        "event": "tool",
+        "name": "get_category_expenses",
+        "outcome": "missing"
+      }
+    ]
+  },
+  {
+    "title": "Combine breakdown and available budget",
+    "request": "{\n  \"prompt\": \"Where am I spending the most and how much budget is left?\"\n}",
+    "status": 200,
+    "body": {
+      "response": "shopping is highest at INR 5,500. You have INR 6,500 left."
+    },
+    "trace": [
+      {
+        "endpoint": "/expenses/chat",
+        "event": "tool",
+        "name": "get_expense_breakdown",
+        "outcome": "ok"
+      },
+      {
+        "endpoint": "/expenses/chat",
+        "event": "tool",
+        "name": "get_budget_status",
+        "outcome": "ok",
+        "checkedPurchase": false
+      }
+    ]
+  },
+  {
+    "title": "Reject whitespace-only prompt",
+    "request": "{\n  \"prompt\": \"   \"\n}",
+    "status": 400,
+    "body": {
+      "error": "Invalid request.",
+      "issues": [
+        {
+          "field": "prompt",
+          "message": "Too small: expected string to have >=1 characters"
+        }
+      ]
+    },
+    "trace": []
+  }
+]

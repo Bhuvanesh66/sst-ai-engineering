@@ -92,30 +92,37 @@ export async function runCase(group, scenario, live) {
     });
     const body = await response.json();
     const id = response.headers.get("x-request-id");
-    const trace = (live?.logs ?? logs).filter((entry) => entry.requestId === id);
+    const trace = (live?.logs ?? logs)
+      .filter((entry) => entry.requestId === id)
+      .map(({ requestId, ...entry }) => entry);
 
-    const expectedStatus = scenario.status ?? 200;
-    assert.equal(response.status, expectedStatus, scenario.title);
-    if (expectedStatus === 200) {
-      assert.deepEqual(Object.keys(body), ["response"]);
-      assert.equal(typeof body.response, "string");
-      assert.ok(body.response.trim());
-      for (const match of scenario.match ?? []) assert.match(body.response, match);
-      if (scenario.checkScore) {
-        const score = body.response.match(/Score:\s*(\d+)\s*\//i)?.[1];
-        assert.ok(score && scenario.checkScore(Number(score)), "Expected score band");
+    const evidence = { status: response.status, body, trace };
+    try {
+      const expectedStatus = scenario.status ?? 200;
+      assert.equal(response.status, expectedStatus, scenario.title);
+      if (expectedStatus === 200) {
+        assert.deepEqual(Object.keys(body), ["response"]);
+        assert.equal(typeof body.response, "string");
+        assert.ok(body.response.trim());
+        for (const match of scenario.match ?? []) assert.match(body.response, match);
+        if (scenario.checkScore) {
+          const score = body.response.match(/Score:\s*(\d+)\s*\//i)?.[1];
+          assert.ok(score && scenario.checkScore(Number(score)), "Expected score band");
+        }
+        for (const reject of scenario.reject ?? []) assert.doesNotMatch(body.response, reject);
+      } else {
+        assert.equal(typeof body.error, "string");
+        assert.equal(Object.hasOwn(body, "response"), false);
+        if (expectedStatus === 400 && !live) assert.equal(modelCalls, 0);
       }
-      for (const reject of scenario.reject ?? []) assert.doesNotMatch(body.response, reject);
-    } else {
-      assert.equal(typeof body.error, "string");
-      assert.equal(Object.hasOwn(body, "response"), false);
-      if (expectedStatus === 400 && !live) assert.equal(modelCalls, 0);
+      const used = trace.filter((entry) => entry.event === "tool").map((entry) => entry.name);
+      const expectedTools = new Set(scenario.calls?.flat().map(([name]) => name));
+      for (const name of expectedTools) assert.ok(used.includes(name), `Expected tool ${name}`);
+      for (const name of scenario.excludedTools ?? []) assert.ok(!used.includes(name), `Unexpected tool ${name}`);
+    } catch (error) {
+      throw Object.assign(error, { evidence });
     }
-    const used = trace.filter((entry) => entry.event === "tool").map((entry) => entry.name);
-    const expectedTools = new Set(scenario.calls?.flat().map(([name]) => name));
-    for (const name of expectedTools) assert.ok(used.includes(name), `Expected tool ${name}`);
-    for (const name of scenario.excludedTools ?? []) assert.ok(!used.includes(name), `Unexpected tool ${name}`);
-    return { status: response.status, body, trace };
+    return evidence;
   } finally {
     if (!live) await app.close();
   }

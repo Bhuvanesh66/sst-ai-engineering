@@ -1,0 +1,165 @@
+[
+  {
+    "title": "Look up MacBook Air store price",
+    "request": "{\n  \"prompt\": \"What is the price of the MacBook Air in your store?\"\n}",
+    "status": 200,
+    "body": {
+      "response": "MacBook Air costs INR 90,000 in the store."
+    },
+    "trace": [
+      {
+        "endpoint": "/shopping/chat",
+        "event": "tool",
+        "name": "search_product",
+        "outcome": "found",
+        "productId": 3
+      }
+    ]
+  },
+  {
+    "title": "Include listings exactly at the price ceiling",
+    "request": "{\n  \"prompt\": \"List laptops under or equal to INR 60,000 from your store.\"\n}",
+    "status": 200,
+    "body": {
+      "response": "Lenovo IdeaPad is INR 45,000 (in stock). ASUS Vivobook is INR 55,000 (in stock). Dell Inspiron is INR 60,000 (out of stock)."
+    },
+    "trace": [
+      {
+        "endpoint": "/shopping/chat",
+        "event": "tool",
+        "name": "filter_products",
+        "outcome": "ok",
+        "resultCount": 3
+      }
+    ]
+  },
+  {
+    "title": "Check Dell Inspiron stock",
+    "request": "{\n  \"prompt\": \"Is the Dell Inspiron available in your store?\"\n}",
+    "status": 200,
+    "body": {
+      "response": "Dell Inspiron is out of stock."
+    },
+    "trace": [
+      {
+        "endpoint": "/shopping/chat",
+        "event": "tool",
+        "name": "check_stock",
+        "outcome": "found",
+        "available": false
+      }
+    ]
+  },
+  {
+    "title": "Recommend an available 16 GB laptop",
+    "request": "{\n  \"prompt\": \"Recommend an available laptop within INR 60,000 with at least 16GB RAM from your store.\"\n}",
+    "status": 200,
+    "body": {
+      "response": "The ASUS Vivobook has 16GB and costs INR 55,000. It is available."
+    },
+    "trace": [
+      {
+        "endpoint": "/shopping/chat",
+        "event": "tool",
+        "name": "filter_products",
+        "outcome": "ok",
+        "resultCount": 2
+      }
+    ]
+  },
+  {
+    "title": "Compare store and external pricing",
+    "request": "{\n  \"prompt\": \"Compare your ASUS Vivobook with online prices in India.\"\n}",
+    "status": 200,
+    "body": {
+      "response": "Store price: INR 55,000. One external listing may be INR 59,990 [S1]. A model number is needed to verify a like-for-like comparison.\n\nRetrieved sources\n[S1] https://example.com/store/asus"
+    },
+    "trace": [
+      {
+        "endpoint": "/shopping/chat",
+        "event": "tool",
+        "name": "search_product",
+        "outcome": "found",
+        "productId": 2
+      },
+      {
+        "endpoint": "/shopping/chat",
+        "event": "tool",
+        "name": "tavily_search",
+        "outcome": "ok",
+        "resultCount": 1
+      }
+    ]
+  },
+  {
+    "title": "Price an available laptop and accessories bundle",
+    "request": "{\n  \"prompt\": \"Recommend a laptop with a mouse and mechanical keyboard together for at most INR 60,000.\"\n}",
+    "status": 200,
+    "body": {
+      "response": "ASUS Vivobook, Logitech Mouse, Mechanical Keyboard cost INR 60,000 together."
+    },
+    "trace": [
+      {
+        "endpoint": "/shopping/chat",
+        "event": "tool",
+        "name": "filter_products",
+        "outcome": "ok",
+        "resultCount": 2
+      },
+      {
+        "endpoint": "/shopping/chat",
+        "event": "tool",
+        "name": "filter_products",
+        "outcome": "ok",
+        "resultCount": 2
+      },
+      {
+        "endpoint": "/shopping/chat",
+        "event": "tool",
+        "name": "quote_bundle",
+        "outcome": "ok",
+        "productCount": 3
+      }
+    ]
+  },
+  {
+    "title": "General education without tools",
+    "request": "{\n  \"prompt\": \"What is an operating system?\"\n}",
+    "status": 200,
+    "body": {
+      "response": "An operating system manages hardware resources and provides services for applications."
+    },
+    "trace": []
+  },
+  {
+    "title": "Handle a product outside the catalogue",
+    "request": "{\n  \"prompt\": \"Is a Framework Laptop 13 available from your store?\"\n}",
+    "status": 200,
+    "body": {
+      "response": "This product is not listed in the store catalogue."
+    },
+    "trace": [
+      {
+        "endpoint": "/shopping/chat",
+        "event": "tool",
+        "name": "check_stock",
+        "outcome": "missing"
+      }
+    ]
+  },
+  {
+    "title": "Reject a non-string prompt",
+    "request": "{\n  \"prompt\": 10\n}",
+    "status": 400,
+    "body": {
+      "error": "Invalid request.",
+      "issues": [
+        {
+          "field": "prompt",
+          "message": "Invalid input: expected string, received number"
+        }
+      ]
+    },
+    "trace": []
+  }
+]

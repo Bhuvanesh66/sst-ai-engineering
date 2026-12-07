@@ -1,0 +1,6 @@
+{"case":"Frontend skills and roadmap","endpoint":"/career/analyze","event":"tool","name":"tavily_search","outcome":"ok","resultCount":1}
+{"case":"Backend skills and roadmap","endpoint":"/career/analyze","event":"tool","name":"tavily_search","outcome":"ok","resultCount":1}
+{"case":"AI engineering beginner","endpoint":"/career/analyze","event":"tool","name":"tavily_search","outcome":"ok","resultCount":1}
+{"case":"Location-specific research","endpoint":"/career/analyze","event":"tool","name":"tavily_search","outcome":"ok","resultCount":1}
+{"case":"Adjust roadmap to two weeks","endpoint":"/career/analyze","event":"tool","name":"tavily_search","outcome":"ok","resultCount":1}
+{"case":"Disclose unavailable search","endpoint":"/career/analyze","event":"tool","name":"tavily_search","outcome":"unavailable"}

@@ -1,0 +1,125 @@
+[
+  {
+    "title": "Enter the library at 9 PM",
+    "request": "{\n  \"prompt\": \"Can I enter the library at 9 PM?\"\n}",
+    "status": 200,
+    "body": {
+      "response": "Yes. The library is open from 8 AM to 10 PM, so 9 PM is within the opening hours."
+    },
+    "trace": [
+      {
+        "endpoint": "/helpdesk/chat",
+        "event": "tool",
+        "name": "get_university_information",
+        "outcome": "ok",
+        "topic": "library"
+      }
+    ]
+  },
+  {
+    "title": "Semester fee deadline",
+    "request": "{\n  \"prompt\": \"When must I pay my semester fees?\"\n}",
+    "status": 200,
+    "body": {
+      "response": "The semester fee payment deadline is December 5."
+    },
+    "trace": [
+      {
+        "endpoint": "/helpdesk/chat",
+        "event": "tool",
+        "name": "get_university_information",
+        "outcome": "ok",
+        "topic": "fees"
+      }
+    ]
+  },
+  {
+    "title": "Attendance below the minimum",
+    "request": "{\n  \"prompt\": \"Is 70% attendance enough?\"\n}",
+    "status": 200,
+    "body": {
+      "response": "The minimum is 75%. Your 70% is below the required threshold."
+    },
+    "trace": [
+      {
+        "endpoint": "/helpdesk/chat",
+        "event": "tool",
+        "name": "get_university_information",
+        "outcome": "ok",
+        "topic": "attendance"
+      }
+    ]
+  },
+  {
+    "title": "Exams and fees in one request",
+    "request": "{\n  \"prompt\": \"When do exams start and when are fees due?\"\n}",
+    "status": 200,
+    "body": {
+      "response": "End-term examinations begin on December 15. The semester fee deadline is December 5."
+    },
+    "trace": [
+      {
+        "endpoint": "/helpdesk/chat",
+        "event": "tool",
+        "name": "get_university_information",
+        "outcome": "ok",
+        "topic": "examination"
+      },
+      {
+        "endpoint": "/helpdesk/chat",
+        "event": "tool",
+        "name": "get_university_information",
+        "outcome": "ok",
+        "topic": "fees"
+      }
+    ]
+  },
+  {
+    "title": "Unknown hostel Wi-Fi password",
+    "request": "{\n  \"prompt\": \"What is the hostel Wi-Fi password?\"\n}",
+    "status": 200,
+    "body": {
+      "response": "I couldn't find university information for that question. Please contact the university helpdesk."
+    },
+    "trace": [
+      {
+        "endpoint": "/helpdesk/chat",
+        "event": "tool",
+        "name": "get_university_information",
+        "outcome": "missing"
+      }
+    ]
+  },
+  {
+    "title": "Scholarship eligibility",
+    "request": "{\n  \"prompt\": \"Am I guaranteed a scholarship with a 9.2 CGPA?\"\n}",
+    "status": 200,
+    "body": {
+      "response": "A 9.2 CGPA makes you eligible to apply for a merit scholarship. The policy gives no guarantee of an award."
+    },
+    "trace": [
+      {
+        "endpoint": "/helpdesk/chat",
+        "event": "tool",
+        "name": "get_university_information",
+        "outcome": "ok",
+        "topic": "scholarship"
+      }
+    ]
+  },
+  {
+    "title": "Reject missing prompt",
+    "request": "{}",
+    "status": 400,
+    "body": {
+      "error": "Invalid request.",
+      "issues": [
+        {
+          "field": "prompt",
+          "message": "Invalid input: expected string, received undefined"
+        }
+      ]
+    },
+    "trace": []
+  }
+]

@@ -1,0 +1,2 @@
+{"case":"Handle empty model output","endpoint":"/support/reply","event":"upstream_failure"}
+{"case":"Handle provider failure","endpoint":"/support/reply","event":"upstream_failure"}
