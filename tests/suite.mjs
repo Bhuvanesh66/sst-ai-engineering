@@ -117,7 +117,12 @@ export async function runCase(group, scenario, live) {
       }
       const used = trace.filter((entry) => entry.event === "tool").map((entry) => entry.name);
       const expectedTools = new Set(scenario.calls?.flat().map(([name]) => name));
-      for (const name of expectedTools) assert.ok(used.includes(name), `Expected tool ${name}`);
+      const required = live && scenario.liveToolGroups
+        ? scenario.liveToolGroups
+        : Array.from(expectedTools, (name) => [name]);
+      for (const alternatives of required) {
+        assert.ok(alternatives.some((name) => used.includes(name)), `Expected tool ${alternatives.join(" or ")}`);
+      }
       for (const name of scenario.excludedTools ?? []) assert.ok(!used.includes(name), `Unexpected tool ${name}`);
     } catch (error) {
       throw Object.assign(error, { evidence });

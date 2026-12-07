@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { config } from "dotenv";
 import { chromium } from "playwright";
@@ -7,6 +7,7 @@ import { loadGroups, runCase, startApp } from "./suite.mjs";
 
 const args = process.argv.slice(2);
 const isLive = args.includes("--live");
+const resume = args.includes("--resume");
 const only = args.find((arg) => arg.startsWith("--only="))?.slice("--only=".length).split(",");
 const selectedCases = args.find((arg) => arg.startsWith("--cases="))?.slice("--cases=".length)
   .split(",").map(Number);
@@ -31,10 +32,10 @@ function escapeHtml(value) {
 function render(group, results) {
   const cards = results.map(({ title, request, status, body, trace, failed }) => {
     const tools = trace.filter((entry) => entry.event === "tool")
-      .map(({ name, outcome }) => `${name} · ${outcome}`).join("\n");
+      .map(({ name, outcome }) => `${name} Â· ${outcome}`).join("\n");
     return `<article>
       <div class="case-heading"><h2>${escapeHtml(title)}</h2>
-        <span class="${failed ? "failed" : "passed"}">${status ? `HTTP ${status}` : "Error"} · ${failed ? "Fail" : "Pass"}</span></div>
+        <span class="${failed ? "failed" : "passed"}">${status ? `HTTP ${status}` : "Error"} Â· ${failed ? "Fail" : "Pass"}</span></div>
       <h3>Request</h3><pre>${escapeHtml(request)}</pre>
       <h3>Response</h3><pre>${escapeHtml(JSON.stringify(body, null, 2))}</pre>
       ${tools ? `<h3>Tools executed</h3><pre class="tools">${escapeHtml(tools)}</pre>` : ""}
@@ -42,7 +43,7 @@ function render(group, results) {
   }).join("");
 
   return `<!doctype html><html lang="en"><meta charset="utf-8">
-  <title>${escapeHtml(group.title)} · Week 1 evidence</title>
+  <title>${escapeHtml(group.title)} Â· Week 1 evidence</title>
   <style>
     * { box-sizing: border-box }
     body { margin: 0; padding: 40px 50px; background: #eef2f5; color: #182433; font: 15px "Segoe UI", sans-serif }
@@ -63,7 +64,7 @@ function render(group, results) {
     @media (max-width: 800px) { body { padding: 20px } main { grid-template-columns: 1fr } }
   </style>
   <header><h1>${escapeHtml(group.title)}</h1>
-      <p>POST ${escapeHtml(group.path)} · ${mode} · ${results.filter((entry) => !entry.failed).length}/${results.length} cases passed</p></header>
+      <p>POST ${escapeHtml(group.path)} Â· ${mode} Â· ${results.filter((entry) => !entry.failed).length}/${results.length} cases passed</p></header>
   <main>${cards}</main></html>`;
 }
 
@@ -79,24 +80,39 @@ try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 1 });
   let failures = 0;
   for (const group of groups) {
+    const jsonPath = new URL(group.slug + ".json", directory);
+    const previous = resume ? await readFile(jsonPath, "utf8").then(JSON.parse, (error) => {
+      if (error.code === "ENOENT") return [];
+      throw error;
+    }) : [];
+    const saved = new Map(previous.map((result) => [result.title, result]));
     const results = [];
     for (const [index, scenario] of group.cases.entries()) {
-      if (selectedCases && !selectedCases.includes(index + 1)) continue;
       if (isLive && scenario.offlineOnly) continue;
+      const lastRun = saved.get(scenario.title);
+      const selected = !selectedCases || selectedCases.includes(index + 1);
+      if (!selected || (!selectedCases && lastRun && !lastRun.failed)) {
+        if (lastRun) {
+          results.push(lastRun);
+          if (lastRun.failed) failures += 1;
+        }
+        continue;
+      }
 
       const record = { title: scenario.title, request: scenario.raw ?? JSON.stringify(scenario.input, null, 2) };
       try {
         results.push({ ...record, ...await runCase(group, scenario, live) });
-        console.log(`PASS ${group.slug} · ${scenario.title}`);
+        console.log(`PASS ${group.slug} Â· ${scenario.title}`);
       } catch (error) {
         failures += 1;
         const evidence = error.evidence ?? { body: { error: "The request could not be completed." }, trace: [] };
         results.push({ ...record, ...evidence, failed: true });
-        console.error(`FAIL ${group.slug} · ${scenario.title} · ${error.message.split("\n")[0]}`);
+        console.error(`FAIL ${group.slug} Â· ${scenario.title} Â· ${error.message.split("\n")[0]}`);
       }
     }
 
-    await writeFile(new URL(group.slug + ".json", directory), JSON.stringify(results, null, 2) + "\n");
+    assert.ok(results.length, `Select at least one case for ${group.slug}`);
+    await writeFile(jsonPath, JSON.stringify(results, null, 2) + "\n");
     const trace = results.flatMap(({ title, trace }) => trace.map(({ requestId, ...entry }) =>
       JSON.stringify({ case: title, ...entry })));
     if (trace.length) await writeFile(new URL(group.slug + ".jsonl", directory), trace.join("\n") + "\n");

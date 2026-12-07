@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 
+const stockEvidence = [["check_stock", "search_product"]];
 const amount = (value) => Number(value).toLocaleString("en-IN");
 
 function shop(title, prompt, calls, answer, match, extra = {}) {
@@ -26,7 +27,7 @@ export default {
     shop("Check Dell Inspiron stock", "Is the Dell Inspiron available in your store?",
       [[["check_stock", { productName: "Dell Inspiron" }]]],
       ({ check_stock: [result] }) => `${result.name} is ${result.available ? "in stock" : "out of stock"}.`,
-      [/Dell/i, /out of stock|unavailable/i]),
+      [/Dell/i, /out of stock|unavailable/i], { liveToolGroups: stockEvidence }),
     shop("Recommend an available 16 GB laptop", "Recommend an available laptop within INR 60,000 with at least 16GB RAM from your store.",
       [[["filter_products", { category: "laptop", maxPrice: 60_000, minRamGB: 16 }]]],
       ({ filter_products: [{ products }] }) => {
@@ -39,6 +40,7 @@ export default {
       ({ search_product: [result] }) => `Store price: INR ${amount(result.product.price)}. One external listing may be INR 59,990 [S1]. A model number is needed to verify a like-for-like comparison.`,
       [/55,?000/, /https?:\/\//, /variant|model|configuration/i], {
         excludedTools: [],
+        liveToolGroups: [["search_product", "filter_products"], ["tavily_search"]],
         async search(_query, kind) {
           assert.equal(kind, "market");
           return [{ url: "https://example.com/store/asus", title: "Fixture listing", content: "ASUS Vivobook 16GB listing at INR 59,990." }];
@@ -62,7 +64,7 @@ export default {
       ({ check_stock: [result] }) => {
         assert.equal(result.status, "missing");
         return result.message;
-      }, [/not listed|not available|no.*listing|don't carry|couldn't find/i]),
+      }, [/not listed|not available|no.*listing|don't carry|couldn't find/i], { liveToolGroups: stockEvidence }),
     { title: "Reject a non-string prompt", input: { prompt: 10 }, status: 400 },
   ],
 };

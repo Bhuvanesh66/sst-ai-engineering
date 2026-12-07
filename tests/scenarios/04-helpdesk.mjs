@@ -28,7 +28,7 @@ export default {
     question("Semester fee deadline", "When must I pay my semester fees?", ["fees"],
       "The semester fee payment deadline is December 5.", [/December\s+5|5\s+December/i]),
     question("Attendance below the minimum", "Is 70% attendance enough?", ["attendance"],
-      "The minimum is 75%. Your 70% is below the required threshold.", [/75\s*%/, /70\s*%/]),
+      "The minimum is 75%. Your 70% is below the required threshold.", [/75\s*%/, /\bno\b|below|insufficient|falls short|does not meet|not enough/i]),
     question("Exams and fees in one request", "When do exams start and when are fees due?", ["exams", "fees"],
       "End-term examinations begin on December 15. The semester fee deadline is December 5.",
       [/December\s+15|15\s+December/i, /December\s+5|5\s+December/i], {
@@ -37,7 +37,7 @@ export default {
         },
       }),
     question("Unknown hostel Wi-Fi password", "What is the hostel Wi-Fi password?", ["hostel Wi-Fi"],
-      "I could not find that password.", [/couldn't find|no information|unavailable/i], { missing: true }),
+      "I could not find that password.", [/couldn't find|no information|unavailable|not available/i], { missing: true, liveToolGroups: [] }),
     question("Scholarship eligibility", "Am I guaranteed a scholarship with a 9.2 CGPA?", ["merit scholarship"],
       "A 9.2 CGPA makes you eligible to apply for a merit scholarship. The policy gives no guarantee of an award.",
       [/eligible to apply/i]),

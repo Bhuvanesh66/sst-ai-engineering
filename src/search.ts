@@ -69,7 +69,7 @@ export function createSearch(env = process.env): Search {
     const searchSignal = AbortSignal.timeout(25_000);
     const hits = gate.run(async () => {
       const result: unknown = await tavily.invoke(
-        { query, timeRange: kind === "career" ? "year" : undefined }, { signal: searchSignal },
+        { query, timeRange: kind === "career" ? "year" : "month" }, { signal: searchSignal },
       );
       const rateLimited = z.object({ error: z.string() }).safeParse(result);
       if (rateLimited.success && /Tavily HTTP (429|432)\b/.test(rateLimited.data.error)) {
