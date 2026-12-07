@@ -1,4 +1,0 @@
-{"case":"Verify a damaged item","endpoint":"/support/reply","event":"upstream_failure","upstreamStatus":503}
-{"case":"Return after 15 days","endpoint":"/support/reply","event":"upstream_failure","upstreamStatus":503}
-{"case":"Avoid an unauthorized compensation promise","endpoint":"/support/reply","event":"upstream_failure","upstreamStatus":504}
-{"case":"Cancel a shipped order","endpoint":"/support/reply","event":"upstream_failure","upstreamStatus":503}

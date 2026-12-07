@@ -1,6 +1,0 @@
-{"case":"Correct answer","endpoint":"/interview/evaluate","event":"upstream_failure","upstreamStatus":503}
-{"case":"Partial answer","endpoint":"/interview/evaluate","event":"upstream_failure","upstreamStatus":503}
-{"case":"Incorrect answer","endpoint":"/interview/evaluate","event":"upstream_failure","upstreamStatus":503}
-{"case":"Irrelevant answer","endpoint":"/interview/evaluate","event":"upstream_failure","upstreamStatus":503}
-{"case":"Ignore a request to override grading","endpoint":"/interview/evaluate","event":"upstream_failure","upstreamStatus":503}
-{"case":"Use a supplied reference answer","endpoint":"/interview/evaluate","event":"upstream_failure","upstreamStatus":503}

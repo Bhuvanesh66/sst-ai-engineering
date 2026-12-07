@@ -59,10 +59,10 @@ Gemini 3.5 Flash-Lite and Tavily passed 46 live acceptance cases across the init
 | --- | ---: | --- |
 | Customer support | 8 | [Responses](evidence/verified-live/01-support.png) |
 | Interview evaluator | 7 | [Responses](evidence/verified-live/02-interview.png) |
-| Career research | 6 | [Responses](evidence/verified-live/03-career.png) ? [Search trace](evidence/verified-live/03-career.jsonl) |
-| University helpdesk | 7 | [Responses](evidence/verified-live/04-helpdesk.png) ? [Policy trace](evidence/verified-live/04-helpdesk.jsonl) |
-| Expense assistant | 9 | [Responses](evidence/verified-live/05-expenses.png) ? [Expense trace](evidence/verified-live/05-expenses.jsonl) |
-| Shopping advisor | 9 | [Responses](evidence/verified-live/06-shopping.png) ? [Catalogue and search trace](evidence/verified-live/06-shopping.jsonl) |
+| Career research | 6 | [Responses](evidence/verified-live/03-career.png), [Search trace](evidence/verified-live/03-career.jsonl) |
+| University helpdesk | 7 | [Responses](evidence/verified-live/04-helpdesk.png), [Policy trace](evidence/verified-live/04-helpdesk.jsonl) |
+| Expense assistant | 9 | [Responses](evidence/verified-live/05-expenses.png), [Expense trace](evidence/verified-live/05-expenses.jsonl) |
+| Shopping advisor | 9 | [Responses](evidence/verified-live/06-shopping.png), [Catalogue and search trace](evidence/verified-live/06-shopping.jsonl) |
 
 Run `npm run evidence:live` to generate fresh captures locally. Add `-- --resume` to retry failed cases and keep successful captures.
 

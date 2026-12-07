@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { config } from "dotenv";
 import { chromium } from "playwright";
@@ -115,7 +115,12 @@ try {
     await writeFile(jsonPath, JSON.stringify(results, null, 2) + "\n");
     const trace = results.flatMap(({ title, trace }) => trace.map(({ requestId, ...entry }) =>
       JSON.stringify({ case: title, ...entry })));
-    if (trace.length) await writeFile(new URL(group.slug + ".jsonl", directory), trace.join("\n") + "\n");
+    const tracePath = new URL(group.slug + ".jsonl", directory);
+    if (trace.length) {
+      await writeFile(tracePath, trace.join("\n") + "\n");
+    } else {
+      await rm(tracePath, { force: true });
+    }
     await page.setContent(render(group, results));
     assert.equal(await page.locator("article").count(), results.length);
     await page.screenshot({ path: fileURLToPath(new URL(group.slug + ".png", directory)), fullPage: true });
