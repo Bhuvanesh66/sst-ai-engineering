@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import express from "express";
 import type { ErrorRequestHandler, Express } from "express";
 import { z } from "zod";
+import { upstreamStatus } from "./rate-gate.js";
 
 export type Log = (entry: Record<string, unknown>) => void;
 
@@ -61,8 +62,8 @@ export function addEndpoint<Input>(
       const response = (await run(input.data, { trace, signal })).trim();
       if (!response) throw new Error("Empty model response");
       res.json({ response });
-    } catch {
-      trace({ event: "upstream_failure" });
+    } catch (error) {
+      trace({ event: "upstream_failure", upstreamStatus: upstreamStatus(error) });
       if (!res.destroyed) {
         res.status(502).json({ error: "The AI service could not complete this request. Try again later." });
       }
